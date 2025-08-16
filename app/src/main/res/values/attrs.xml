@@ -1,0 +1,84 @@
+<resources>
+    <attr name="main_background_color" format="color"/>
+    <attr name="button_background_normal_color" format="color"/>
+    <attr name="button_background_normal_corners_color" format="color"/>
+    <attr name="button_background_press_color" format="color"/>
+    <attr name="button_background_disable_color" format="color"/>
+    <attr name="button_background_checked_transparent_25_color" format="color"/>
+    <attr name="progress_color" format="color"/>
+    <attr name="text_normal_color" format="color"/>
+    <attr name="text_disable_color" format="color"/>
+
+
+    <declare-styleable name="FullscreenAttrs">
+        <attr name="fullscreenBackgroundColor" format="color" />
+        <attr name="fullscreenTextColor" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="SliderSeekBar">
+        <attr name="textSize" format="dimension" />
+        <attr name="textColor" format="color" />
+        <attr name="type" format="enum">
+            <enum name="smooth" value="0" /> <!--smooth-->
+            <enum name="electric_least" value="1" /> <!--H桥最小电流-->
+            <enum name="electric_warning" value="2" /><!--电动方向盘报警电流-->
+            <enum name="duration" value="3" /> <!--持续时长-->
+            <enum name="debug_level" value="4" />
+            <enum name="angle_compensation" value="5" />
+            <enum name="diagonal_coefficient" value="6" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="SearchViewWidget">
+        <attr name="hint_text" format="string" />
+        <attr name="hint_text_color" format="color" />
+
+        <attr name="hint_icon" format="reference" />
+        <attr name="hint_icon_width" format="dimension" />
+        <attr name="hint_icon_height" format="dimension" />
+
+        <attr name="hint_icon_margin_start" format="dimension"/>
+        <attr name="hint_icon_margin_end" format="dimension"/>
+        <attr name="hint_icon_margin_top" format="dimension"/>
+        <attr name="hint_icon_margin_bottom" format="dimension"/>
+
+        <attr name="hint_icon_padding_start" format="dimension"/>
+        <attr name="hint_icon_padding_end" format="dimension"/>
+        <attr name="hint_icon_padding_top" format="dimension"/>
+        <attr name="hint_icon_padding_bottom" format="dimension"/>
+        
+        <attr name="search_icon" format="reference"/>
+        <attr name="search_icon_width" format="dimension"/>
+        <attr name="search_icon_height" format="dimension"/>
+
+        <attr name="search_icon_margin_start" format="dimension"/>
+        <attr name="search_icon_margin_end" format="dimension"/>
+        <attr name="search_icon_margin_top" format="dimension"/>
+        <attr name="search_icon_margin_bottom" format="dimension"/>
+
+        <attr name="search_icon_padding_start" format="dimension"/>
+        <attr name="search_icon_padding_end" format="dimension"/>
+        <attr name="search_icon_padding_top" format="dimension"/>
+        <attr name="search_icon_padding_bottom" format="dimension"/>
+
+         <attr name="cancel_icon" format="reference"/>
+        <attr name="cancel_icon_width" format="dimension"/>
+        <attr name="cancel_icon_height" format="dimension"/>
+
+        <attr name="cancel_icon_margin_start" format="dimension"/>
+        <attr name="cancel_icon_margin_end" format="dimension"/>
+        <attr name="cancel_icon_margin_top" format="dimension"/>
+        <attr name="cancel_icon_margin_bottom" format="dimension"/>
+
+        <attr name="cancel_icon_padding_start" format="dimension"/>
+        <attr name="cancel_icon_padding_end" format="dimension"/>
+        <attr name="cancel_icon_padding_top" format="dimension"/>
+        <attr name="cancel_icon_padding_bottom" format="dimension"/>
+        
+        <attr name="anim_duration" format="integer"/>
+        <attr name="anim_expand" format="reference"/>
+        <attr name="anim_collapse" format="reference"/>
+    </declare-styleable>
+
+
+</resources>

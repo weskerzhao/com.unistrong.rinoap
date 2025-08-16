@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--多语言-->
+    <string-array name="language_oversea">
+        <item>中文</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="language_code_oversea">
+        <item>zh</item>
+        <item>en</item>
+    </string-array>
+
+
+</resources>

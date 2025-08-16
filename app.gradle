@@ -1,0 +1,19 @@
+ext {
+
+    isRelease = true
+
+    url = [
+            "debug" : "http://rinolog.unistrong.com:14000",
+            "release": "http://rinolog.unistrong.com:14000"
+    ]
+
+    androidID = [
+            namespace    : 'com.unistrong.rinoap',
+            compileSdk   : 36,
+            applicationId: "com.unistrong.rinoap",
+            minSdk       : 29,
+            targetSdk    : 36,
+            versionCode  : 1,
+            versionName  : "1.0"
+    ]
+}

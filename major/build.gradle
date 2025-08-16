@@ -1,0 +1,75 @@
+plugins {
+    alias(libs.plugins.kotlin.android)
+}
+
+apply plugin: 'kotlin-kapt'
+
+if(!isRelease) {
+    apply plugin: 'com.android.application'
+} else {
+    apply plugin: 'com.android.library'
+}
+def androidID = rootProject.ext.androidID
+android {
+
+    namespace 'com.unistrong.major'
+    compileSdkVersion androidID.compileSdk
+
+    defaultConfig {
+        if(!isRelease) {
+            applicationId 'com.unistrong.major'
+        }
+        minSdk androidID.minSdk
+        targetSdk androidID.targetSdk
+        versionCode androidID.versionCode
+        versionName androidID.versionName
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [AROUTER_MODULE_NAME: project.getName()]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+    buildFeatures {
+        dataBinding true
+    }
+}
+
+dependencies {
+
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.appcompat
+    implementation libs.material
+    implementation libs.androidx.activity
+    implementation libs.androidx.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+    implementation libs.arouter.api
+    kapt libs.alibaba.arouter.compiler
+    kapt libs.androidx.room.compiler
+    implementation libs.androidx.lifecycle.viewmodel.ktx
+
+
+    implementation project(':router')
+    implementation project(':network')
+    implementation project(':database')
+    implementation project(':common')
+}
