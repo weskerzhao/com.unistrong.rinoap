@@ -33,24 +33,14 @@ class MajorViewModel(application: Application) : BaseViewModel(application) {
     }
 
     fun onclick() {
-        respository.insert(Ntrip(username = "赵辉", password = "123456"))
-        respository.update(Ntrip(pid = 1, username = "赵辉666", password = "123456"))
+//        respository.insert(Ntrip(username = "赵辉", password = "123456"))
+//        respository.update(Ntrip(pid = 1, username = "赵辉666", password = "123456"))
 
         viewModelScope.launch(Dispatchers.IO) {
-            val login = respository.login("ly02564828", "mypcb89sj4")
-            Log.d("Major--->", login.toString())
-            var data = login?.data
-            Log.d("Major--->", data?.username!!)
-            withContext (Dispatchers.Main ){
-                ntrip.value = NtripBean(username = data?.username)
-            }
-            println("My events are consumed successfully")
-
-
-
-
-
-
+            respository.login("ly02564828", "mypcb89sj4")
+                ?.collect {
+                    ntrip.postValue(NtripBean(username = it.username))
+                }
         }
     }
 }

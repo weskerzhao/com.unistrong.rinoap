@@ -30,10 +30,8 @@ class MajorRespository(application: Application) {
         return ntripDAO.getAllNtrip(pid)
     }
 
-    suspend fun login(username: String, password: String): ResponseWrapper<Account>? {
-        val apiservice: ApiService? = RetrofitManager?.createService(ApiService::class.java)
-            return apiservice?.login(username, password)
-
+    suspend fun login(username: String, password: String): Flow<Account>? {
+        return RetrofitManager.request(RetrofitManager.getApiServeice()!!.login(username, password))
     }
 
 }
