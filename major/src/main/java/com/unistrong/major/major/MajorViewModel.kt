@@ -14,6 +14,7 @@ import com.unistrong.major.major.respository.MajorRespository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.withContext
 
 class MajorViewModel(application: Application) : BaseViewModel(application) {
 
@@ -35,14 +36,21 @@ class MajorViewModel(application: Application) : BaseViewModel(application) {
         respository.insert(Ntrip(username = "赵辉", password = "123456"))
         respository.update(Ntrip(pid = 1, username = "赵辉666", password = "123456"))
 
-        viewModelScope.launch(Dispatchers.IO)
+        viewModelScope.launch(Dispatchers.IO) {
             val login = respository.login("ly02564828", "mypcb89sj4")
-            login?.collect { value ->
-                {
-                    println(value)
-                }
-
+            Log.d("Major--->", login.toString())
+            var data = login?.data
+            Log.d("Major--->", data?.username!!)
+            withContext (Dispatchers.Main ){
+                ntrip.value = NtripBean(username = data?.username)
             }
+            println("My events are consumed successfully")
+
+
+
+
+
+
         }
     }
 }

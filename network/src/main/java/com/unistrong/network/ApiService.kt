@@ -13,10 +13,10 @@ import retrofit2.http.Header
 interface ApiService {
     @FormUrlEncoded
     @POST("https://www.wanandroid.com/user/login")
-    fun login(
+    suspend fun login(
        @Field("username") username: String?,
        @Field("password") password: String?
-    ): Flow<ResponseWrapper<Account>>
+    ): ResponseWrapper<Account>
 
 
     @GET("update/agriculture/ODM")

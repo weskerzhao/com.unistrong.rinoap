@@ -40,7 +40,6 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.okhttp)
     implementation libs.converter.gson
-    implementation "io.github.vincent-series:sharp-retrofit:2.0"
 
     // define any required OkHttp artifacts without version
     implementation(libs.logging.interceptor)
