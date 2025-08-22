@@ -1,20 +1,14 @@
 package com.unistrong.major.major
 
 import android.app.Application
-import android.util.Log
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.unistrong.common.base.BaseViewModel
-import com.unistrong.database.AppDatabase
-import com.unistrong.database.dao.NtripDAO
 import com.unistrong.database.entity.Ntrip
 import com.unistrong.major.major.entity.NtripBean
 import com.unistrong.major.major.respository.MajorRespository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.withContext
 
 class MajorViewModel(application: Application) : BaseViewModel(application) {
 
@@ -43,4 +37,21 @@ class MajorViewModel(application: Application) : BaseViewModel(application) {
                 }
         }
     }
+
+    fun onClick1(){
+
+    }
+
+    fun onClick2(){
+
+    }
+
+    fun onClick3(){
+
+    }
+
+    fun onClick4(){
+
+    }
+
 }
