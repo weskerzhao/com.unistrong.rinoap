@@ -1,18 +1,26 @@
 package com.unistrong.major.major
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.lifecycleScope
 import com.alibaba.android.arouter.facade.annotation.Route
+import com.amap.api.location.AMapLocationClient
+import com.amap.api.maps.MapsInitializer
+import com.amap.api.navi.NaviSetting
 import com.unistrong.common.base.BaseActivity
+import com.unistrong.database.entity.Ntrip
 import com.unistrong.major.R
 import com.unistrong.major.databinding.ActivityMajorBinding
 import com.unistrong.major.major.entity.NtripBean
 import com.unistrong.router.RoutingTable
-import com.unistrong.database.entity.Ntrip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.Flow
+import kotlin.collections.get
+
 
 @Route(path = RoutingTable.MAJOR_MAIN_ACTIVITY)
 class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
@@ -28,6 +36,17 @@ class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
 
 
     override fun initView() {
+        initMap()
+
+    }
+
+    private fun initMap() {
+        NaviSetting.updatePrivacyShow(this, true, true)
+        NaviSetting.updatePrivacyAgree(this, true)
+        MapsInitializer.updatePrivacyShow(this, true, true);
+        MapsInitializer.updatePrivacyAgree(this, true);
+        AMapLocationClient.updatePrivacyAgree(this, true);
+        AMapLocationClient.updatePrivacyShow(this, true, true);
 
     }
 
@@ -56,7 +75,6 @@ class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
 //        } }
 
 
-
         var allNtrip = vm?.respository?.getAll(1)
         lifecycleScope.launch(Dispatchers.IO) {
             allNtrip?.collect { item ->
@@ -68,8 +86,8 @@ class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
                 )
             }
         }
-
-        }
-
-
     }
+
+
+
+}

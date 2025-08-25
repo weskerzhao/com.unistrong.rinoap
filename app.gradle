@@ -16,4 +16,8 @@ ext {
             versionCode  : 1,
             versionName  : "1.0"
     ]
+
+    thirtyID = [
+            nav_version : "2.9.3"
+    ]
 }

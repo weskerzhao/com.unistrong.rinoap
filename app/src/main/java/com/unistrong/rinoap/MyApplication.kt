@@ -9,5 +9,6 @@ class MyApplication : BaseApplication(){
         super.onCreate()
         ArouterUtil.init(this)
         Log.d(javaClass.name, "Arouter init()")
+
     }
 }
