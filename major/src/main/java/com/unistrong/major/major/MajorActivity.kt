@@ -16,6 +16,7 @@ import com.unistrong.database.entity.Ntrip
 import com.unistrong.major.R
 import com.unistrong.major.databinding.ActivityMajorBinding
 import com.unistrong.major.major.entity.NtripBean
+import com.unistrong.major.major.entity.toNtripBean
 import com.unistrong.router.RoutingTable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -78,12 +79,7 @@ class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
         var allNtrip = vm?.respository?.getAll(1)
         lifecycleScope.launch(Dispatchers.IO) {
             allNtrip?.collect { item ->
-                vm?.ntrip?.postValue(
-                    NtripBean(
-                        username = item?.username,
-                        password = item?.password
-                    )
-                )
+                vm?.ntrip?.postValue(item?.toNtripBean())
             }
         }
     }

@@ -9,7 +9,7 @@ import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 
-abstract class BaseFragment<T : ViewDataBinding, E : BaseViewModel> : Fragment() {
+abstract class BaseFragment<T : ViewDataBinding, E : BaseViewModel> : Fragment(), MvvmView<T, E> {
     protected var mBinding: T? = null
     protected var vm: E? = null
     protected var viewModelProvider: ViewModelProvider? = null
@@ -37,9 +37,6 @@ abstract class BaseFragment<T : ViewDataBinding, E : BaseViewModel> : Fragment()
     }
 
 
-    abstract fun getLayout(): Int
-    abstract fun initViewModel() : E?
     abstract fun initView(savedInstanceState: Bundle?)
-    abstract fun initData()
 
 }
