@@ -10,7 +10,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.ViewModelProvider
 
-abstract class BaseActivity<T : ViewDataBinding, E : BaseViewModel> : AppCompatActivity() {
+abstract class BaseActivity<T : ViewDataBinding, E : BaseViewModel> : AppCompatActivity(), MvvmView<T, E> {
     protected var mBinding: T? = null
     protected var vm: E? = null
     protected var viewModelProvider: ViewModelProvider? = null
@@ -51,9 +51,6 @@ abstract class BaseActivity<T : ViewDataBinding, E : BaseViewModel> : AppCompatA
     }
 
 
-    abstract fun getLayout(): Int
-    abstract fun initViewModel() : E?
     abstract fun initView()
-    abstract fun initData()
 
 }
