@@ -3,6 +3,7 @@ package com.unistrong.network
 import android.text.TextUtils
 import android.util.Log
 import com.google.gson.GsonBuilder
+import com.unistrong.network.entity.ApiException
 import com.unistrong.network.entity.ResponseWrapper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -79,22 +80,26 @@ object RetrofitManager {
     }
 
     fun <T> createService(service: Class<T>): T? {
-        return mRetrofit!!.create<T>(service)
+        return mRetrofit?.create<T>(service)
     }
 
     fun getApiServeice() = apiservice
 
 
-    suspend fun <T> request(responseWrapper: ResponseWrapper<T>): Flow<T> {
-        val response: Flow<T> = flow {
+    /**
+     * Wraps a [ResponseWrapper] in a [Flow]. A successful response emits its payload;
+     * a non-successful one throws [ApiException] so the failure is propagated to the
+     * collector instead of being silently swallowed.
+     */
+    fun <T> request(responseWrapper: ResponseWrapper<T>): Flow<T> {
+        return flow {
             if (responseWrapper.errorCode == 0) {
                 emit(responseWrapper.data)
             } else {
                 Log.e("RetrofitManager", responseWrapper.errorMsg)
+                throw ApiException(responseWrapper.errorCode, responseWrapper.errorMsg)
             }
-
         }
-        return response
     }
 }
 

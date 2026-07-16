@@ -30,8 +30,10 @@ class MajorRespository(application: Application) {
         return ntripDAO.getAllNtrip(pid)
     }
 
-    suspend fun login(username: String, password: String): Flow<Account>? {
-        return RetrofitManager.request(RetrofitManager.getApiServeice()!!.login(username, password))
+    suspend fun login(username: String, password: String): Flow<Account> {
+        val apiService = RetrofitManager.getApiServeice()
+            ?: throw IllegalStateException("ApiService is not initialized")
+        return RetrofitManager.request(apiService.login(username, password))
     }
 
 }

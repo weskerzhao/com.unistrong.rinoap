@@ -6,7 +6,9 @@ import com.unistrong.common.base.BaseViewModel
 import com.unistrong.database.entity.Ntrip
 import com.unistrong.major.major.entity.NtripBean
 import com.unistrong.major.major.respository.MajorRespository
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import androidx.lifecycle.viewModelScope
 
@@ -31,10 +33,19 @@ class MajorViewModel(application: Application) : BaseViewModel(application) {
 //        respository.update(Ntrip(pid = 1, username = "赵辉666", password = "123456"))
 
         viewModelScope.launch(Dispatchers.IO) {
-            respository.login("ly02564828", "mypcb89sj4")
-                ?.collect {
-                    ntrip.postValue(NtripBean(username = it.username))
-                }
+            try {
+                respository.login("ly02564828", "mypcb89sj4")
+                    .catch { e ->
+                        Log.e("MajorViewModel", "login failed", e)
+                        errorMessage.postValue(e.message ?: "登录失败")
+                    }
+                    .collect {
+                        ntrip.postValue(NtripBean(username = it.username))
+                    }
+            } catch (e: Exception) {
+                Log.e("MajorViewModel", "login failed", e)
+                errorMessage.postValue(e.message ?: "登录失败")
+            }
         }
     }
 

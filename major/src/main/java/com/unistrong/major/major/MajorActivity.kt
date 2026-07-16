@@ -18,6 +18,7 @@ import com.unistrong.major.databinding.ActivityMajorBinding
 import com.unistrong.major.major.entity.NtripBean
 import com.unistrong.router.RoutingTable
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlin.collections.get
 
@@ -77,14 +78,19 @@ class MajorActivity : BaseActivity<ActivityMajorBinding, MajorViewModel>() {
 
         var allNtrip = vm?.respository?.getAll(1)
         lifecycleScope.launch(Dispatchers.IO) {
-            allNtrip?.collect { item ->
-                vm?.ntrip?.postValue(
-                    NtripBean(
-                        username = item?.username,
-                        password = item?.password
+            allNtrip
+                ?.catch { e ->
+                    Log.e("MajorActivity", "failed to load Ntrip data", e)
+                    vm?.errorMessage?.postValue(e.message ?: "数据加载失败")
+                }
+                ?.collect { item ->
+                    vm?.ntrip?.postValue(
+                        NtripBean(
+                            username = item?.username,
+                            password = item?.password
+                        )
                     )
-                )
-            }
+                }
         }
     }
 
