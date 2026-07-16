@@ -7,6 +7,9 @@ android {
     namespace "com.unistrong.network"
     compileSdk androidID.compileSdk
 
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         minSdk androidID.minSdk

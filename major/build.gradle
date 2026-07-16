@@ -10,10 +10,19 @@ if(!isRelease) {
     apply plugin: 'com.android.library'
 }
 def androidID = rootProject.ext.androidID
+
+def amapApiKey = (project.findProperty("AMAP_API_KEY") ?: System.getenv("AMAP_API_KEY") ?: "").toString()
+def demoLoginUsername = (project.findProperty("DEMO_LOGIN_USERNAME") ?: System.getenv("DEMO_LOGIN_USERNAME") ?: "").toString()
+def demoLoginPassword = (project.findProperty("DEMO_LOGIN_PASSWORD") ?: System.getenv("DEMO_LOGIN_PASSWORD") ?: "").toString()
+
 android {
 
     namespace 'com.unistrong.major'
     compileSdkVersion androidID.compileSdk
+
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         if(!isRelease) {
@@ -26,6 +35,10 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
+
+        manifestPlaceholders = [amapApiKey: amapApiKey]
+        buildConfigField("String", "DEMO_LOGIN_USERNAME", "\"${demoLoginUsername}\"")
+        buildConfigField("String", "DEMO_LOGIN_PASSWORD", "\"${demoLoginPassword}\"")
 
         javaCompileOptions {
             annotationProcessorOptions {
