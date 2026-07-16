@@ -7,7 +7,7 @@ import com.unistrong.router.ArouterUtil
 class MyApplication : BaseApplication(){
     override fun onCreate() {
         super.onCreate()
-        ArouterUtil.init(this)
+        ArouterUtil.init(this, BuildConfig.DEBUG)
         Log.d(javaClass.name, "Arouter init()")
 
     }
